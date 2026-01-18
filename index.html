@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Companion - Plan Your Perfect Trip</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>✈️ Travel Companion</h1>
+                    <p class="tagline">Your guide to exploring the world</p>
+                </div>
+                <button id="nightModeToggle" class="night-mode-toggle" title="Toggle Night Mode">
+                    <span class="moon-icon">🌙</span>
+                    <span class="sun-icon">☀️</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Search Section -->
+        <section class="search-section">
+            <h2>Explore Destinations</h2>
+            <div class="search-container">
+                <input type="text" id="destinationInput" placeholder="Search for a country, state, or city..." autocomplete="off">
+                <button id="searchBtn">Search</button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+        </section>
+
+        <!-- Destination Info Section -->
+        <section id="destinationInfo" class="destination-section hidden">
+            <h2>Destination Information</h2>
+            <div class="destination-card">
+                <div class="destination-header">
+                    <h3 id="countryName"></h3>
+                    <span id="countryFlag" class="flag"></span>
+                </div>
+                <div class="destination-grid">
+                    <div class="info-item">
+                        <strong>Capital:</strong>
+                        <span id="capital"></span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Population:</strong>
+                        <span id="population"></span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Region:</strong>
+                        <span id="region"></span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Languages:</strong>
+                        <span id="languages"></span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Currency:</strong>
+                        <span id="currency"></span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Time Zone:</strong>
+                        <span id="timezone"></span>
+                    </div>
+                </div>
+                <div class="days-input-container">
+                    <label for="numDaysInput">Plan for how many days?</label>
+                    <input type="number" id="numDaysInput" min="1" max="10" value="3" placeholder="Number of days">
+                    <button id="generatePlanBtn" class="generate-btn">Generate Travel Plan</button>
+                </div>
+                <button id="saveTripBtn" class="save-btn">Save to My Trips</button>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section id="recommendationsSection" class="recommendations-section hidden">
+            <h2>AI Recommendations</h2>
+            <div id="recommendationsContent" class="recommendations-content">
+                <!-- Recommendations will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Weather Section -->
+        <section id="weatherSection" class="weather-section hidden">
+            <h2>Weather Forecast</h2>
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h3 id="weatherCity"></h3>
+                    <div class="weather-icon" id="weatherIcon"></div>
+                </div>
+                <div class="weather-info">
+                    <div class="weather-main">
+                        <span class="temperature" id="temperature"></span>
+                        <span class="description" id="weatherDescription"></span>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <strong>Feels Like:</strong>
+                            <span id="feelsLike"></span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Humidity:</strong>
+                            <span id="humidity"></span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Wind Speed:</strong>
+                            <span id="windSpeed"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 7-Day Forecast -->
+            <div class="forecast-section">
+                <h3>7-Day Forecast</h3>
+                <div id="forecastList" class="forecast-list">
+                    <!-- Forecast items will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Currency Exchange Section -->
+        <section id="currencySection" class="currency-section hidden">
+            <h2>Currency Exchange (Base: INR)</h2>
+            <div class="currency-card">
+                <div class="currency-info">
+                    <div class="currency-item">
+                        <strong>Destination Currency:</strong>
+                        <span id="destCurrency"></span>
+                    </div>
+                    <div class="currency-item">
+                        <strong>1 INR =</strong>
+                        <span id="inrToDest"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Q&A Section -->
+        <section id="qaSection" class="qa-section hidden">
+            <h2>Ask a Question</h2>
+            <div class="qa-container">
+                <div class="qa-input-container">
+                    <input type="text" id="questionInput" placeholder="Ask any question about the destination..." autocomplete="off">
+                    <button id="askBtn" class="ask-btn">Ask</button>
+                </div>
+                <div id="qaResponse" class="qa-response hidden">
+                    <div class="qa-response-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Travel Planner Section -->
+        <section id="plannerSection" class="planner-section hidden">
+            <h2>Travel Planner - <span id="planDaysText"></span> Day Itinerary</h2>
+            <div class="planner-card">
+                <p class="planner-intro">Your travel plan for <strong id="plannerLocation"></strong>:</p>
+                <div id="dayPlanList" class="day-plan-list">
+                    <!-- Day-by-day plan will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- My Trips Section -->
+        <section class="trips-section">
+            <h2>My Saved Trips</h2>
+            <div id="savedTrips" class="trips-list">
+                <p class="empty-state">No saved trips yet. Search for a destination and save it to your trips!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Travel Companion. Plan your perfect adventure!</p>
+            <p class="api-note">Powered by Google Gemini AI</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
